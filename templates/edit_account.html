@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Edit Account</h2>
+
+<a href="/quiz" class="backbtn">⬅ Back to Quiz</a>
+
+{% if error %}
+<p class="wrong" style="text-align:center;">
+    {{ error }}
+</p>
+{% endif %}
+
+<div class="card">
+
+<form method="POST">
+
+<label>New Username</label>
+<input type="text" name="username" required>
+
+<label>New Password</label>
+<input type="password" name="password"
+placeholder="Leave blank to keep current password">
+
+<br>
+<button type="submit">Save Changes</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

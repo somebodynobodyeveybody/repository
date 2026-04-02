@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+
+
+<h2>Quiz Results</h2>
+
+<a href="{{ url_for('logout') }}" class="backbtn">⬅ Back to Login</a>
+
+<h2>Your Score:</h2>
+
+<h1 id="scoreDisplay">{{ score }} / {{ total }}</h1>
+
+{% for r in results %}
+<div class="card">
+
+<p><b>{{r.question}}</b></p>
+
+<p>Your answer:
+<span class="{{'correct' if r.correct else 'wrong'}}">
+{{r.user_answer}}
+</span>
+</p>
+
+{% if not r.correct %}
+<p>Correct answer: <b>{{r.correct_answer}}</b></p>
+{% endif %}
+
+</div>
+{% endfor %}
+
+<a href="/quiz">Try Again</a>
+
+
+</div>
+
+</body>
+</html>

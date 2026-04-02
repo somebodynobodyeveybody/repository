@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+
+
+<h2>Register</h2>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+
+<label>Username:</label><br>
+<input type="text" name="username" required><br>
+
+<label>Password:</label><br>
+<input type="password" name="password" required><br>
+
+<label>Name:</label><br>
+<input type="text" name="name" required><br>
+
+<label>Age:</label><br>
+<input type="number" name="age" min="5" max="18" required><br>
+
+<label>Address:</label><br>
+<input type="text" name="address" required><br>
+
+<label>Grade:</label><br>
+<input type="number" name="grade" min="1" max="12" required><br><br>
+
+<button type="submit">Register</button>
+
+</form>
+</div>
+</body>
+</html>

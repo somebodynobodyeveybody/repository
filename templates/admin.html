@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>Admin Dashboard</h2>
+
+<h3>🏆 Leaderboard</h3>
+
+<div class="card">
+{% for user, data in leaderboard %}
+<p>
+<b>#{{ loop.index }}</b>
+{{ data[1] }} ({{ user }}) —
+Score:
+<b>{{ data[5] if data|length > 5 else 0 }}/10</b>
+</p>
+{% endfor %}
+</div>
+
+<a href="/" class="backbtn">⬅ Back to Login</a>
+
+{% for user, data in users.items() %}
+<div class="card">
+
+<b>{{ user }}</b><br>
+
+Name: {{ data[1] }}<br>
+Age: {{ data[2] }}<br>
+Address: {{ data[3] }}<br>
+Grade: {{ data[4] }}<br>
+
+Score: {{ data[5] if data|length > 5 else 0 }}
+
+<hr>
+
+<!-- EDIT USER -->
+<form action="/edit/{{user}}" method="POST" class="edit-form">
+
+<label>Name:</label><br>
+<input type="text" name="name" value="{{data[1]}}" required><br>
+
+<label>Age:</label><br>
+<input type="number" name="age" value="{{data[2]}}" min="5" max="18" required><br>
+
+<label>Address:</label><br>
+<input type="text" name="address" value="{{data[3]}}" required><br>
+
+<label>Grade:</label><br>
+<input type="number" name="grade" value="{{data[4]}}" min="1" max="12" required><br><br>
+
+<button type="submit" class="savebtn">Save Changes</button>
+
+</form>
+
+<br>
+
+<!-- DELETE USER -->
+<form action="/delete/{{user}}" method="POST">
+<button type="submit"
+onclick="return confirm('Are you sure you want to delete this account?')">
+Delete Account
+</button>
+</form>
+
+</div>
+{% endfor %}
+
+</div>
+</body>
+</html>

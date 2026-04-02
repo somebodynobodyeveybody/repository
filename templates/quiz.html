@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<div class="container">
+
+<h2>Quiz Time!</h2>
+<a href="/profile" class="backbtn">⚙ Edit Profile</a>
+<a href="/" class="backbtn">⬅ Back to login</a>
+
+<!-- Progress text -->
+<h3>Question {{ q_index + 1 }} / {{ total }}</h3>
+
+<form method="POST">
+
+<div class="card">
+
+<p><b>{{ question.question }}</b></p>
+
+{% for choice in question.choices %}
+<label>
+<input type="radio" name="answer" value="{{choice}}" required>
+{{choice}}
+</label>
+{% endfor %}
+
+</div>
+
+<button type="submit">Next</button>
+
+</form>
+
+</div>
+</body>
+</html>
+
